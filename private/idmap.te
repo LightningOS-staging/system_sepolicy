@@ -10,6 +10,9 @@ allow idmap resourcecache_data_file:dir rw_dir_perms;
 allow idmap apk_data_file:file r_file_perms;
 allow idmap apk_data_file:dir search;
 
+allow idmap system_app:fd use;
+allow idmap system_app_data_file:file { read getattr };
+
 # Allow /data/app/vmdl*.tmp, /data/app-private/vmdl*.tmp files
 allow idmap { apk_tmp_file apk_private_tmp_file }:file r_file_perms;
 allow idmap { apk_tmp_file apk_private_tmp_file }:dir search;
